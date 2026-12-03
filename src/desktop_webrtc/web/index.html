@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <title>Desktop WebRTC Viewer</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <p class="eyebrow">PRIVATE, DIRECT STREAM</p>
+          <h1>Desktop Viewer</h1>
+        </div>
+        <div id="connection-state" class="status" role="status">Disconnected</div>
+      </header>
+
+      <section class="connect-panel" aria-label="Connect to a host">
+        <label for="token">Short-lived viewer token</label>
+        <div class="connect-row">
+          <input id="token" type="password" autocomplete="off" spellcheck="false"
+                 placeholder="Paste the viewer token">
+          <button id="connect" type="button">Connect</button>
+          <button id="disconnect" type="button" class="secondary" disabled>Disconnect</button>
+        </div>
+        <p class="help">Tokens are never put in the URL or stored by this page. The host must separately enable control.</p>
+        <p id="error" class="error" role="alert" hidden></p>
+      </section>
+
+      <section class="screen-panel" aria-label="Remote desktop">
+        <div class="screen-toolbar">
+          <span id="control-state">Control disabled by host</span>
+          <span id="fps">0 FPS</span>
+        </div>
+        <div id="screen-wrap">
+          <video id="screen" autoplay playsinline></video>
+          <div id="placeholder">Connect to a host to view its desktop.</div>
+        </div>
+      </section>
+      <p class="notice">Only use this viewer to connect to a host you are authorized to access. Remote input is disabled until the host explicitly enables it.</p>
+    </main>
+    <script src="/app.js" defer></script>
+  </body>
+</html>
+

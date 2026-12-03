@@ -1,0 +1,3 @@
+# The browser viewer is served by the signaling server; no separate Python dependencies.
+-e .
+
