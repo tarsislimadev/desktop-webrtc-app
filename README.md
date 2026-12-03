@@ -124,6 +124,10 @@ python -m pip install pyinstaller
 python -m PyInstaller --console --name desktop-webrtc-host --hidden-import mss scripts/windows_host.py
 ```
 
+Pushing a version tag such as `v0.1.0` runs the Windows release workflow. It builds the host
+executable and attaches `desktop-webrtc-host-windows-x64.zip` (the executable and its runtime files)
+to that GitHub Release.
+
 Test the executable on Windows 10 and 11 before distribution. The build is not code-signed; review
 SmartScreen behavior and sign published binaries with the organization's trusted code-signing
 certificate. Never run this interactive host as a Windows service.
